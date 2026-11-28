@@ -205,6 +205,16 @@ describe("grouping", () => {
     expect(fromB).toEqual([{ token: " three", t: 131 }]);
   });
 
+  it("recognizes ellipses and closing quotes in sentence endings", () => {
+    for (const sentence of ["done.”", "wait…", "「終わり。」", "done."]) {
+      const segments = groupWordsIntoSegments([
+        { start: 0, end: 3.2, text: sentence },
+        { start: 3.3, end: 3.6, text: "Next" },
+      ]);
+      expect(segments.map((segment) => segment.text)).toEqual([sentence, "Next"]);
+    }
+  });
+
   it("groups words at sentence ends and pauses", () => {
     const words = [
       { start: 0, end: 0.5, text: "This" },
